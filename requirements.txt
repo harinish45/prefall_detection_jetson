@@ -23,8 +23,7 @@ python-telegram-bot>=20.0     # Optional Telegram alerts
 requests>=2.31.0              # HTTP requests for Telegram fallback
 
 # ── GPIO (Jetson hardware only) ─────────────────────────────
-# Uncomment on actual Jetson Nano Orin:
-# Jetson.GPIO>=2.1.4
+Jetson.GPIO>=2.1.4
 
 # ── Utilities ──────────────────────────────────────────────
 psutil>=5.9.0                 # System resource monitoring

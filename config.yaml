@@ -7,7 +7,7 @@ camera:
   mode: "wifi_http"
   phone_ip: "10.29.238.190"        # DroidCam device IP
   droidcam_port: 4747               # DroidCam port
-  usb_device: 0            # Windows: use integer (0, 1, 2…) | Linux/Jetson: "/dev/video0"
+  usb_device: "/dev/video0"      # Windows: use integer (0, 1, 2…) | Linux/Jetson: "/dev/video0"
   frame_width: 640
   frame_height: 480
   target_fps: 30
@@ -54,11 +54,11 @@ classifier:
 alerts:
   cooldown_sec: 5.0               # Minimum seconds between repeated alerts
   console: true
-  gpio_enabled: false             # Set true on real Jetson hardware
-  gpio_led_green: 11
-  gpio_led_yellow: 13
-  gpio_led_red: 15
-  gpio_buzzer: 16
+  gpio_enabled: true             # Set true on real Jetson hardware
+  gpio_led_green: 12      # Pin 12 (Board numbering)
+  gpio_led_yellow: 16     # Pin 16
+  gpio_led_red: 18        # Pin 18
+  gpio_buzzer: 22         # Pin 22
   telegram_enabled: false
   telegram_bot_token: ""          # Fill in your bot token
   telegram_chat_id: ""

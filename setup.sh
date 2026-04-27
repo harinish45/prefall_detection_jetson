@@ -119,13 +119,14 @@ except ImportError:
     print("WARNING: opencv-python not importable yet.")
 EOF
 
-# ── Verify MediaPipe ──────────────────────────────────────────────────────────
-log_info "Verifying MediaPipe pose model …"
+# ── Verify MediaPipe Tasks API ────────────────────────────────────────────────
+log_info "Downloading MediaPipe Tasks API model …"
+curl -sL -o "${MODELS_DIR}/pose_landmarker_lite.task" "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/latest/pose_landmarker_lite.task"
+log_info "Verifying MediaPipe Tasks API …"
 python3 - <<'EOF'
 try:
-    import mediapipe as mp
-    _ = mp.solutions.pose.Pose(model_complexity=0)
-    print("MediaPipe Pose: OK")
+    from mediapipe.tasks import python as mptasks
+    print("MediaPipe Tasks API: OK")
 except Exception as e:
     print(f"MediaPipe warning: {e}")
 EOF

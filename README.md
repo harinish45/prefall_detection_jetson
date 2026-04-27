@@ -181,10 +181,10 @@ Enable in `config.yaml`:
 ```yaml
 alerts:
   gpio_enabled: true
-  gpio_led_green: 11
-  gpio_led_yellow: 13
-  gpio_led_red: 15
-  gpio_buzzer: 16
+  gpio_led_green: 12
+  gpio_led_yellow: 16
+  gpio_led_red: 18
+  gpio_buzzer: 22
 ```
 
 ### Telegram Bot
