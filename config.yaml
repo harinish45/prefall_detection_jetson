@@ -1,0 +1,82 @@
+# ============================================================
+# Pre-Fall Detection System — Master Configuration
+# ============================================================
+
+camera:
+  # DroidCam connection mode: "wifi_http" | "wifi_rtsp" | "usb"
+  mode: "wifi_http"
+  phone_ip: "10.29.238.190"        # DroidCam device IP
+  droidcam_port: 4747               # DroidCam port
+  usb_device: 0            # Windows: use integer (0, 1, 2…) | Linux/Jetson: "/dev/video0"
+  frame_width: 640
+  frame_height: 480
+  target_fps: 30
+  reconnect_attempts: 5
+  reconnect_delay_sec: 2.0
+
+pose:
+  # "mediapipe" (recommended) | "yolov8"
+  backend: "mediapipe"
+  mediapipe_model_path: "models/pose_landmarker_lite.task"   # Downloaded by setup
+  mediapipe_min_detection_confidence: 0.5
+  mediapipe_min_tracking_confidence: 0.5
+  yolov8_model_path: "models/yolov8n-pose.onnx"
+  yolov8_engine_path: "models/yolov8n-pose.engine"
+  use_tensorrt: true              # Set false if TRT not available yet
+  input_size: [640, 480]
+
+features:
+  window_size: 30                 # Frames in sliding window (~1 sec at 30fps)
+  # Pixel-to-meter scale — calibrate by measuring known distance in frame
+  pixel_to_meter: 0.0026          # Default approx for 2m-distance camera at 480p
+
+thresholds:
+  trunk_lean_angle_warning_deg: 15.0
+  trunk_lean_angle_danger_deg: 25.0
+  com_bos_ratio_warning: 0.6
+  com_bos_ratio_danger: 0.80
+  lateral_com_velocity_warning: 0.20   # m/s
+  lateral_com_velocity_danger: 0.35    # m/s
+  stability_score_warning: 0.55
+  stability_score_danger: 0.75
+
+classifier:
+  # "rule_based" | "ml_onnx" | "hybrid"
+  mode: "rule_based"
+  ml_model_path: "models/fall_risk_classifier.onnx"
+  # Weights for composite risk score in rule-based mode
+  weights:
+    trunk_angle: 0.30
+    com_bos_ratio: 0.35
+    lateral_velocity: 0.20
+    stability_score: 0.15
+
+alerts:
+  cooldown_sec: 5.0               # Minimum seconds between repeated alerts
+  console: true
+  gpio_enabled: false             # Set true on real Jetson hardware
+  gpio_led_green: 11
+  gpio_led_yellow: 13
+  gpio_led_red: 15
+  gpio_buzzer: 16
+  telegram_enabled: false
+  telegram_bot_token: ""          # Fill in your bot token
+  telegram_chat_id: ""
+
+logging:
+  csv_enabled: true
+  sqlite_enabled: true
+  log_dir: "logs"
+  db_path: "logs/sessions.db"
+  log_every_n_frames: 1           # Log every frame (set higher to reduce I/O)
+
+display:
+  show_skeleton: true
+  show_risk_gauge: true
+  show_features: true
+  show_fps: true
+  window_name: "Pre-Fall Detection System"
+  # Risk color scheme (BGR)
+  color_safe: [0, 200, 0]
+  color_warning: [0, 165, 255]
+  color_danger: [0, 0, 220]

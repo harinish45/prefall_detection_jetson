@@ -1,0 +1,38 @@
+# Pre-Fall Detection System — Python Dependencies
+# Install with: pip install -r requirements.txt
+
+# ── Core Vision ────────────────────────────────────────────
+opencv-python>=4.8.0          # Frame capture, drawing, display
+mediapipe>=0.10.0             # Pose estimation (BlazePose)
+
+# ── Numerical / ML ─────────────────────────────────────────
+numpy>=1.24.0
+scipy>=1.10.0                 # Angle calculations, filters
+scikit-learn>=1.3.0           # Training fall-risk classifier
+onnxruntime>=1.16.0           # ONNX model inference
+# On Jetson use: onnxruntime-gpu (pre-built wheel from Nvidia)
+
+# ── Configuration ──────────────────────────────────────────
+pyyaml>=6.0.1
+
+# ── Database / Logging ─────────────────────────────────────
+# sqlite3 is built into Python standard library (no install needed)
+
+# ── Alerts ─────────────────────────────────────────────────
+python-telegram-bot>=20.0     # Optional Telegram alerts
+requests>=2.31.0              # HTTP requests for Telegram fallback
+
+# ── GPIO (Jetson hardware only) ─────────────────────────────
+# Uncomment on actual Jetson Nano Orin:
+# Jetson.GPIO>=2.1.4
+
+# ── Utilities ──────────────────────────────────────────────
+psutil>=5.9.0                 # System resource monitoring
+colorama>=0.4.6               # Colored console output
+
+# ── Testing ────────────────────────────────────────────────
+pytest>=7.4.0
+pytest-cov>=4.1.0
+
+# ── Optional: YOLOv8 pose backend ──────────────────────────
+# ultralytics>=8.0.0
